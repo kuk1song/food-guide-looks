@@ -10,9 +10,10 @@
 <script>
 // The look is chosen by ?look=<name>. One skeleton, one dataset; a look is one CSS file plus one small JS file.
 window.SKINS = {};
-window.LOOK_ORDER = ['wayfinding', 'gazette', 'soft', 'nightmarket', 'lookbook'];
-window.LOOK = (location.search.match(/[?&]look=([a-z]+)/) || [])[1] || 'wayfinding';
-if (window.LOOK_ORDER.indexOf(window.LOOK) < 0) window.LOOK = 'wayfinding';
+// 2026-12-01: wayfinding, gazette and lookbook were dropped by the owner; their files are parked in dropped/ (not published).
+window.LOOK_ORDER = ['nightmarket', 'soft', 'deck', 'canteen', 'pop'];
+window.LOOK = (location.search.match(/[?&]look=([a-z]+)/) || [])[1] || 'nightmarket';
+if (window.LOOK_ORDER.indexOf(window.LOOK) < 0) window.LOOK = 'nightmarket';
 document.write('<link rel="stylesheet" href="skins/' + window.LOOK + '.css">');
 document.documentElement.setAttribute('data-look', window.LOOK);
 </script>
@@ -73,11 +74,11 @@ document.documentElement.setAttribute('data-look', window.LOOK);
 
 <script src="places.js"></script>
 <script src="maplibre-gl.js"></script>
-<script src="skins/wayfinding.js"></script>
-<script src="skins/gazette.js"></script>
-<script src="skins/soft.js"></script>
 <script src="skins/nightmarket.js"></script>
-<script src="skins/lookbook.js"></script>
+<script src="skins/soft.js"></script>
+<script src="skins/deck.js"></script>
+<script src="skins/canteen.js"></script>
+<script src="skins/pop.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
