@@ -14,8 +14,10 @@ svg { flex: none; }
 
 /* review chrome: not part of any look */
 .review { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 10px; background: #1d1d1b; color: #cfcfc8; font: 12px/1.2 system-ui, sans-serif; }
-.review nav { display: flex; gap: 4px; }
-.review a { padding: 5px 8px; border-radius: 4px; color: #cfcfc8; text-decoration: none; white-space: nowrap; }
+.review { flex-wrap: wrap; }
+.review nav { display: flex; gap: 2px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.review nav::-webkit-scrollbar { display: none; }
+.review a { padding: 5px 7px; border-radius: 4px; color: #cfcfc8; text-decoration: none; white-space: nowrap; }
 .review a[aria-current="true"] { background: #f2f2ec; color: #1d1d1b; font-weight: 600; }
 
 .app { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }

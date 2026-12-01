@@ -241,7 +241,7 @@ $('menu').innerHTML = '<button data-me="1">My location</button>' + SPOTS.map(fun
 $('nearBtn').onclick = function () { var m = $('menu'); m.hidden = !m.hidden; this.setAttribute('aria-expanded', !m.hidden); };
 document.addEventListener('click', function (e) { if (!e.target.closest('#menu') && !e.target.closest('#nearBtn')) { $('menu').hidden = true; $('nearBtn').setAttribute('aria-expanded', 'false'); } });
 $('menu').addEventListener('click', function (e) {
-  var b = e.target.closest('button'); if (!b) return; $('menu').hidden = true;
+  var b = e.target.closest('button'); if (!b) return; $('menu').hidden = true; $('nearBtn').setAttribute('aria-expanded', 'false');
   if (b.dataset.s) { var s = SPOTS[+b.dataset.s]; setRef(s[1], s[2], s[0]); return; }
   if (!navigator.geolocation) { $('allSub').textContent = 'This browser cannot share a location. Pick a landmark.'; return; }
   navigator.geolocation.getCurrentPosition(function (g) {
