@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Design test: list and map, one dataset</title>
+<link rel="stylesheet" href="maplibre-gl.css">
+<link rel="stylesheet" href="base.css">
+<script>
+// The look is chosen by ?look=<name>. One skeleton, one dataset; a look is one CSS file plus one small JS file.
+window.SKINS = {};
+window.LOOK_ORDER = ['wayfinding', 'gazette', 'soft'];
+window.LOOK = (location.search.match(/[?&]look=([a-z]+)/) || [])[1] || 'wayfinding';
+if (window.LOOK_ORDER.indexOf(window.LOOK) < 0) window.LOOK = 'wayfinding';
+document.write('<link rel="stylesheet" href="skins/' + window.LOOK + '.css">');
+document.documentElement.setAttribute('data-look', window.LOOK);
+</script>
+</head>
+<body>
+<div class="review"><span>Design test · draft data, do not rely on it</span><nav id="looks" aria-label="Look"></nav></div>
+
+<div class="app" id="app" data-view="list">
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark" id="mark" aria-hidden="true"></span>
+      <span class="brand-text"><span class="brand-name">China Food Guide</span><span class="brand-city">Beijing <span lang="zh-Hans">北京</span></span></span>
+    </div>
+    <div class="find">
+      <input id="q" type="search" placeholder="Duck, noodles, 烤鸭, a name" aria-label="Search places" autocomplete="off">
+      <button id="nearBtn" class="near" aria-haspopup="true" aria-expanded="false"><span class="near-k">Near</span><span id="nearLabel">Qianmen</span></button>
+    </div>
+    <div id="menu" class="menu" hidden></div>
+    <div class="chips" id="chips"></div>
+    <div class="views" role="tablist" aria-label="View">
+      <button id="vList" role="tab" aria-selected="true">List</button>
+      <button id="vMap" role="tab" aria-selected="false">Map</button>
+    </div>
+  </header>
+
+  <main class="list" id="list">
+    <section class="picks" id="picksWrap">
+      <h2 class="sec"><span class="num">1</span><span class="sec-t" id="picksHd"></span></h2>
+      <p class="sub" id="picksSub"></p>
+      <div class="pick-row" id="picks"></div>
+    </section>
+    <section class="all">
+      <h2 class="sec"><span class="num">2</span><span class="sec-t" id="allHd"></span></h2>
+      <p class="sub" id="allSub"></p>
+      <div class="rows" id="rows"></div>
+      <p class="note" id="note"></p>
+      <p class="ask"><a id="askLink" href="https://kuk1song.github.io/food-guide-looks/guide/preview/beijing/">Or tell us what you want in one sentence</a></p>
+    </section>
+  </main>
+
+  <div class="mapwrap" id="mapwrap">
+    <div id="map"></div>
+    <p class="mapmsg" id="mapmsg" hidden></p>
+  </div>
+
+  <aside class="detail" id="detail" hidden aria-label="Place">
+    <div class="detail-bar"><button class="back" id="back">Back</button><button class="grab" id="grab" aria-label="Make this panel taller or shorter"></button></div>
+    <div id="dbody"></div>
+  </aside>
+</div>
+
+<div class="big" id="big" hidden>
+  <p class="big-k">Show this to a driver or a passer-by</p>
+  <p class="big-zh" id="bigZh" lang="zh-Hans"></p>
+  <p class="big-py" id="bigPy"></p>
+  <button class="btn" id="bigX">Close</button>
+</div>
+
+<script src="places.js"></script>
+<script src="maplibre-gl.js"></script>
+<script src="skins/wayfinding.js"></script>
+<script src="skins/gazette.js"></script>
+<script src="skins/soft.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
